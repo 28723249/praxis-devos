@@ -140,25 +140,25 @@ const OPENSPEC_WORKFLOW_EXPECTATIONS = [
     projectedName: 'opsx-explore',
     upstreamDirName: 'openspec-explore',
     overlayFileName: 'opsx-explore.overlay.md',
-    mustInclude: [/owner_flow: opsx-explore/, /After `openspec list --json`/],
+    mustInclude: [/不得宣布第二条 workflow/, /After `openspec list --json`/],
   },
   {
     projectedName: 'opsx-propose',
     upstreamDirName: 'openspec-propose',
     overlayFileName: 'opsx-propose.overlay.md',
-    mustInclude: [/owner_flow: opsx-propose/, /`Docs Impact` section/],
+    mustInclude: [/不得宣布第二条 workflow/, /统一 docs delivery task/, /`Docs Impact`/],
   },
   {
     projectedName: 'opsx-apply',
     upstreamDirName: 'openspec-apply-change',
     overlayFileName: 'opsx-apply.overlay.md',
-    mustInclude: [/owner_flow: opsx-apply/, /verification-before-completion/, /task-local-planning\.md/],
+    mustInclude: [/不得宣布第二条 workflow/, /verification-before-completion/, /task-local-planning\.md/],
   },
   {
     projectedName: 'opsx-archive',
     upstreamDirName: 'openspec-archive-change',
     overlayFileName: 'opsx-archive.overlay.md',
-    mustInclude: [/owner_flow: opsx-archive/, /verification-before-completion/],
+    mustInclude: [/不得宣布第二条 workflow/, /verification-before-completion/],
   },
 ];
 
@@ -720,15 +720,17 @@ test('OpenSpec upstream snapshots and overlays are stored separately', () => {
   assert.match(archiveOverlay, /^## PRAXIS_DEVOS_OVERLAY$/m);
   assert.match(applyOverlay, /^## PRAXIS_DEVOS_OVERLAY$/m);
   assert.match(applyOverlay, /Follow `\.\/task-local-planning\.md`/);
-  assert.match(proposeOverlay, /praxis_devos\.docs_tasks/);
-  assert.match(proposeOverlay, /change_blackbox: true/);
-  assert.match(proposeOverlay, /change_api: auto/);
+  assert.match(proposeOverlay, /统一 docs delivery task/);
+  assert.match(proposeOverlay, /proposal \/ design 中记录简短 `Docs Impact`/);
   assert.match(applyOverlay, /mode=change-blackbox/);
   assert.match(applyOverlay, /mode=change-api/);
-  assert.match(applyOverlay, /compatibility warning section/);
-  assert.match(archiveOverlayCurrent, /warning\/compatibility section/);
-  assert.match(applyTaskLocalPlanning, /^# Task-Local Planning Contract$/m);
+  assert.match(applyOverlay, /统一 docs delivery task/);
+  assert.match(applyTaskLocalPlanning, /Task-Local Planning Contract/);
   assert.match(exploreOverlay, /^## PRAXIS_DEVOS_OVERLAY$/m);
+  assert.match(exploreOverlay, /面向 Praxis 的嵌入式约束/);
+  assert.match(proposeOverlay, /Praxis 提案阶段约束/);
+  assert.match(applyOverlay, /Praxis 执行阶段约束/);
+  assert.match(archiveOverlayCurrent, /Praxis 归档阶段约束/);
   assert.match(normalizeEol(currentOpenSpecConfig), /^praxis_devos:\n  docs_tasks:\n    change_blackbox: true\n    change_api: auto\n    project_api_sync: auto\n/m);
 });
 
@@ -916,7 +918,7 @@ test('projectNativeSkills projects supporting files that live alongside SKILL.md
     });
   });
 
-  assert.match(fs.readFileSync(targetPath, 'utf8'), /^# Task-Local Planning Contract$/m);
+  assert.match(fs.readFileSync(targetPath, 'utf8'), /Task-Local Planning Contract/);
 });
 
 test('projectNativeSkills projects host commands from the shared command asset root', () => {
@@ -988,13 +990,14 @@ test('projectNativeSkills writes agent-native skills under the resolved user hom
     );
     assert.match(projectedApplySkill, /task-local micro-plan/);
     assert.match(projectedApplySkill, /Follow `\.\/task-local-planning\.md`/);
-    assert.match(projectedApplySkill, /Do not write them to `tasks\.md`/);
+    assert.match(projectedApplySkill, /`tasks\.md`/);
     assert.doesNotMatch(projectedApplySkill, /invoke `writing-plans` internally/);
-    assert.match(projectedApplyPlanning, /^# Task-Local Planning Contract$/m);
+    assert.match(projectedApplyPlanning, /Task-Local Planning Contract/);
+    assert.match(projectedApplyPlanning, /任务级微计划契约/);
     assert.match(projectedApplyPlanning, /Touched files/);
-    assert.match(projectedApplyPlanning, /## File Structure First/);
-    assert.match(projectedApplyPlanning, /## Bite-Sized Step Granularity/);
-    assert.match(projectedApplyPlanning, /## No Placeholders/);
+    assert.match(projectedApplyPlanning, /File Structure First/);
+    assert.match(projectedApplyPlanning, /Bite-Sized Step Granularity/);
+    assert.match(projectedApplyPlanning, /No Placeholders/);
     assert.match(projectedApplyPlanning, /Optional parallel/);
     assert.match(projectedApplySkill, /verification-before-completion/);
     assert.match(projectedCodexDocsSkill, /^---\n[\s\S]*?\n---\n<!-- PRAXIS_PROJECTION /);

@@ -75,13 +75,47 @@ npx praxis-devos setup --agents opencode,codex,claude,copilot
 npx praxis-devos doctor --strict
 ```
 
+## First Install and Upgrades
+
+### First install into a project
+
+Run `setup` from the target project root. `setup` is the main onboarding command: it bootstraps dependencies, creates or refreshes managed project files, and projects bundled Praxis skills into the selected agent's native discovery directories.
+
+```bash
+npx praxis-devos setup --agent codex
+npx praxis-devos doctor --strict --agent codex
+```
+
+Use `--agents ...` instead of `--agent ...` when the project is shared across multiple tools.
+
+### After upgrading `praxis-devos`
+
+After you update the package version, run `sync` from each managed project to refresh the scaffold-owned files and re-project bundled skills/commands to the user-level agent directories.
+
+```bash
+npx praxis-devos sync --agent codex
+npx praxis-devos doctor --strict --agent codex
+```
+
+If you are upgrading with one-off `npx` usage, you can force the newest published version during the repair step:
+
+```bash
+npx praxis-devos@latest sync --agent codex
+```
+
+In practice:
+
+- Use `sync` when you want to re-deploy bundled skills after an upgrade.
+- Use `setup` when you also want Praxis to repair or reinstall runtime dependencies in one pass.
+- Start a new agent session after projection so the updated skills are reloaded.
+
 ## Commands
 
 | Command | Purpose |
 |---|---|
 | `setup` | Primary onboarding and repair entrypoint |
 | `init` | Initialize the project skeleton and managed adapters |
-| `sync` | Refresh managed adapters and native projections |
+| `sync` | Refresh managed adapters and re-project bundled skills/commands |
 | `status` | Show current project and dependency state |
 | `doctor` | Check OpenSpec, agent dependencies, and projections |
 | `bootstrap` | Print or apply dependency bootstrap guidance |

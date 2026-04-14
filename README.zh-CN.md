@@ -75,13 +75,47 @@ npx praxis-devos setup --agents opencode,codex,claude,copilot
 npx praxis-devos doctor --strict
 ```
 
+## 首次安装与升级
+
+### 首次接入项目
+
+在目标项目根目录执行 `setup`。`setup` 是主 onboarding 命令：会 bootstrap 依赖、创建或刷新项目内的托管文件，并把内置 Praxis skills 投放到所选 agent 的原生发现目录。
+
+```bash
+npx praxis-devos setup --agent codex
+npx praxis-devos doctor --strict --agent codex
+```
+
+如果项目要同时给多个工具使用，就把 `--agent ...` 换成 `--agents ...`。
+
+### 升级 `praxis-devos` 之后
+
+更新包版本后，在每个已接入的项目根目录执行 `sync`。它会刷新脚手架托管的项目文件，并把内置 skills / commands 重新投放到用户级 agent 目录。
+
+```bash
+npx praxis-devos sync --agent codex
+npx praxis-devos doctor --strict --agent codex
+```
+
+如果你是用一次性的 `npx` 方式升级，也可以在修复时显式指定最新发布版本：
+
+```bash
+npx praxis-devos@latest sync --agent codex
+```
+
+实际使用时可以这样理解：
+
+- 升级后想重新投放 bundled skills，就跑 `sync`
+- 想连 runtime 依赖一起修复或重装，就跑 `setup`
+- 投放完成后，重新开启一个 agent session，让更新后的 skills 被重新加载
+
 ## 命令
 
 | 命令 | 用途 |
 |---|---|
 | `setup` | 主 onboarding / 修复入口 |
 | `init` | 初始化项目骨架和托管 adapter |
-| `sync` | 刷新托管 adapter 与原生投放 |
+| `sync` | 刷新托管 adapter，并重新投放 bundled skills / commands |
 | `status` | 查看当前项目与依赖状态 |
 | `doctor` | 检查 OpenSpec、agent 依赖和投放情况 |
 | `bootstrap` | 打印或执行依赖 bootstrap 指引 |

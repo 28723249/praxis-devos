@@ -23,19 +23,19 @@ const PROJECTED_PRAXIS_SKILLS = [
 const PROJECTED_OPEN_SPEC_SKILL_ASSERTIONS = [
   {
     name: 'opsx-explore',
-    mustInclude: [/owner_flow: opsx-explore/, /## PRAXIS_DEVOS_OVERLAY/],
+    mustInclude: [/不得宣布第二条 workflow/, /## PRAXIS_DEVOS_OVERLAY/],
   },
   {
     name: 'opsx-propose',
-    mustInclude: [/owner_flow: opsx-propose/, /`Docs Impact` section/],
+    mustInclude: [/不得宣布第二条 workflow/, /统一 docs delivery task/, /`Docs Impact`/],
   },
   {
     name: 'opsx-apply',
-    mustInclude: [/owner_flow: opsx-apply/, /verification-before-completion/, /task-local-planning\.md/],
+    mustInclude: [/不得宣布第二条 workflow/, /verification-before-completion/, /task-local-planning\.md/],
   },
   {
     name: 'opsx-archive',
-    mustInclude: [/owner_flow: opsx-archive/, /verification-before-completion/],
+    mustInclude: [/不得宣布第二条 workflow/, /verification-before-completion/],
   },
 ];
 
